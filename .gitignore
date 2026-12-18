@@ -1,0 +1,7 @@
+node_modules/
+.env
+client/dist/
+client/public/mediapipe/
+server/uploads/
+*.log
+.DS_Store

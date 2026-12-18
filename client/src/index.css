@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    color-scheme: light;
+  }
+  /* Tells the browser to draw its own controls (select dropdowns, scrollbars, date pickers) dark too. */
+  html.dark {
+    color-scheme: dark;
+  }
+  /* Native dropdown lists ignore the select's translucent background; give options a solid one that matches the theme. */
+  select option,
+  select optgroup {
+    @apply bg-white text-ink-900 dark:bg-ink-900 dark:text-ink-100;
+  }
+  body {
+    @apply bg-ink-50 font-sans text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-100;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/70 ring-offset-2 ring-offset-white dark:ring-offset-ink-950;
+  }
+  ::selection {
+    @apply bg-brand-500/25;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-2xl px-5 py-2.5 text-sm font-semibold transition duration-200 active:scale-[.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-brand-500 via-violet-500 to-fuchsia-500 text-white shadow-glow hover:brightness-110;
+  }
+  .btn-secondary {
+    @apply btn border border-ink-200 bg-white text-ink-800 shadow-sm hover:bg-ink-50 dark:border-white/10 dark:bg-white/5 dark:text-ink-100 dark:hover:bg-white/10;
+  }
+  .btn-ghost {
+    @apply btn text-ink-600 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-white/5;
+  }
+  .btn-danger {
+    @apply btn bg-rose-500 text-white hover:bg-rose-600;
+  }
+  .card {
+    @apply rounded-3xl border border-ink-200/70 bg-white shadow-soft dark:border-white/[.07] dark:bg-ink-900/60;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-500/15 dark:border-white/10 dark:bg-white/[.04] dark:text-white dark:placeholder:text-ink-500;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent;
+  }
+  .glass {
+    @apply border border-white/10 bg-black/35 backdrop-blur-xl;
+  }
+  .call-btn {
+    @apply flex h-14 w-14 items-center justify-center rounded-full transition duration-200 active:scale-95 sm:h-[60px] sm:w-[60px];
+  }
+}
+
+.mesh-bg {
+  background:
+    radial-gradient(60rem 40rem at 10% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+    radial-gradient(50rem 35rem at 100% 0%, rgba(236, 72, 153, 0.14), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 110%, rgba(56, 189, 248, 0.12), transparent 60%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.caption-text {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

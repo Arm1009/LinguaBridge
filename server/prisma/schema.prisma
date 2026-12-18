@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Plan {
+  FREE
+  PRO
+  TEAM
+}
+
+enum CallStatus {
+  RINGING
+  ACTIVE
+  COMPLETED
+  MISSED
+  DECLINED
+  CANCELED
+  FAILED
+}
+
+model User {
+  id               String    @id @default(cuid())
+  email            String    @unique
+  passwordHash     String
+  name             String
+  bio              String?
+  avatarUrl        String?
+  /// Language the user speaks (app language code, see shared/languages.ts)
+  nativeLanguage   String    @default("en")
+  /// Language the user wants to read subtitles / hear voice translations in
+  subtitleLanguage String    @default("en")
+  /// Use continuous language identification instead of nativeLanguage
+  autoDetect       Boolean   @default(false)
+  showOriginal     Boolean   @default(true)
+  voiceTranslation Boolean   @default(false)
+  /// Voice that reads translations to this user: "female" or "male"
+  voiceGender      String    @default("female")
+  /// Sign Bridge: the user communicates in a sign language during calls
+  signMode         Boolean   @default(false)
+  /// ISO 639-3 code of the user's sign language (see shared/signLanguages.ts)
+  signLanguage     String    @default("ase")
+  plan             Plan      @default(FREE)
+  lastSeenAt       DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  contacts      Contact[] @relation("ContactOwner")
+  contactOf     Contact[] @relation("ContactTarget")
+  callsMade     Call[]    @relation("Caller")
+  callsReceived Call[]    @relation("Callee")
+}
+
+model Contact {
+  id        String   @id @default(cuid())
+  ownerId   String
+  contactId String
+  createdAt DateTime @default(now())
+
+  owner   User @relation("ContactOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  contact User @relation("ContactTarget", fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@unique([ownerId, contactId])
+  @@index([contactId])
+}
+
+model Call {
+  id             String     @id @default(cuid())
+  callerId       String
+  calleeId       String
+  status         CallStatus @default(RINGING)
+  callerLanguage String?
+  calleeLanguage String?
+  createdAt      DateTime   @default(now())
+  answeredAt     DateTime?
+  endedAt        DateTime?
+  durationSec    Int?
+
+  caller User @relation("Caller", fields: [callerId], references: [id], onDelete: Cascade)
+  callee User @relation("Callee", fields: [calleeId], references: [id], onDelete: Cascade)
+
+  @@index([callerId, createdAt])
+  @@index([calleeId, createdAt])
+}
